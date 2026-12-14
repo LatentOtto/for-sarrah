@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Sarrah</title>
+<meta name="claude:search" content="A personal apology website made for one person. It opens with a scratch card, then scrolls through a big campaign-style hero, a handwritten letter, a cute apology receipt, taped photos, tap-for-a-reason cards and a final question with a heart burst. Bold poster layout in soft pastel scrapbook colours: cream paper, blush pink, lilac and peach with bows and washi tape.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@600;700&family=Caveat:wght@500;700&family=Quicksand:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Renwick layout × scrapbook pastels */
+:root{color-scheme:light;--paper:#F7EEE4;--card:#FDF1E6;--blush:#F9DCD6;--pink:#F2A6B8;--rose:#E07A93;--rose2:#C9607A;--lilac:#CDB4F0;--peach:#F7C6A3;--cocoa:#4A2C2F;--soft:#8C6B6E;--heart:#7A1F3D;--anton:Anton,Impact,'Arial Narrow',sans-serif;--script:'Dancing Script',cursive;--hand:Caveat,cursive;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--cocoa);font:500 17px/1.6 Quicksand,'Trebuchet MS',sans-serif;overflow-x:clip;background:var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' seed='7'/><feDiffuseLighting lighting-color='%23FBF4EC' surfaceScale='2.2'><feDistantLight azimuth='45' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>")}
+body.locked{overflow:hidden}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.03em}
+.anton{font-family:var(--anton);font-weight:400;text-transform:uppercase;line-height:.9}
+.sc{font-family:var(--script);font-weight:700;text-transform:none;color:var(--rose);line-height:1}
+.rays{position:absolute;inset:0;z-index:0;background:radial-gradient(48% 46% at 50% 108%,rgba(247,198,163,.95),rgba(242,166,184,.55) 40%,transparent 72%),radial-gradient(90% 90% at 50% 108%,rgba(205,180,240,.9),rgba(205,180,240,.35) 45%,transparent 80%)}
+.rays::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.5) 3px 7px);-webkit-mask:linear-gradient(to top,#000,rgba(0,0,0,.5) 45%,transparent 85%);mask:linear-gradient(to top,#000,rgba(0,0,0,.5) 45%,transparent 85%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--anton);font-size:20px;letter-spacing:.04em;text-transform:uppercase;padding:14px 28px;min-height:56px;border:2px solid var(--cocoa);border-radius:999px;background:var(--rose);color:#fff;box-shadow:5px 5px 0 var(--cocoa);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--cocoa)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--cocoa)}
+.btn.lt{background:var(--card);color:var(--cocoa)}
+.tape{position:absolute;z-index:3;top:-14px;right:26px;width:96px;height:28px;transform:rotate(4deg);background:repeating-linear-gradient(90deg,rgba(242,166,184,.9) 0 12px,rgba(253,241,230,.9) 12px 20px);border-radius:3px}
+.tape.l{right:auto;left:22px;transform:rotate(-5deg);background:repeating-linear-gradient(90deg,rgba(205,180,240,.9) 0 10px,rgba(253,241,230,.9) 10px 18px)}
+:focus-visible{outline:3px dashed var(--rose);outline-offset:4px}
+.slot{margin-top:26px;width:100%;max-width:440px}
+.song{position:relative;display:flex;align-items:center;gap:16px;background:var(--card);border:2px solid var(--cocoa);border-radius:20px;padding:14px 16px;box-shadow:6px 6px 0 var(--lilac);text-align:left}
+.disc{flex:none;width:74px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#3a2326 0 2px,#4A2C2F 2px 4px);display:grid;place-items:center;animation:spin 6s linear infinite;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--pink)}
+.disc i{width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--cocoa) 0 12%,var(--pink) 13% 60%,var(--peach) 61%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sbody{flex:1;display:grid;gap:1px}
+.sbody .np{font-family:var(--mono);font-size:12px;color:var(--rose)}
+.sbody b{font-family:var(--anton);font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.sbody .art{font-size:14px;color:var(--soft)}
+.sbody .snote{font-family:var(--hand);font-size:21px;color:var(--heart);line-height:1.1;margin-top:2px}
+.bar{height:6px;border-radius:9px;background:var(--blush);margin:8px 0 10px;position:relative}
+.bar i{position:absolute;inset:0 62% 0 0;border-radius:9px;background:var(--rose)}
+.bar i::after{content:"♥";position:absolute;right:-7px;top:-8px;font-size:15px;color:var(--rose)}
+.play{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--rose);color:#fff;border:2px solid var(--cocoa);box-shadow:3px 3px 0 var(--cocoa);font-weight:700;font-size:14px;text-decoration:none}
+.play:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--cocoa)}
+.song iframe{display:block;border-radius:12px;border:0}
+.song.v{flex:0 0 min(74vw,310px);scroll-snap-align:center;flex-direction:column;align-items:stretch;justify-content:center;gap:18px;border-radius:6px;padding:26px 18px 20px;transform:rotate(-1.5deg);box-shadow:8px 8px 0 var(--peach)}
+.song.v:nth-child(4n){transform:rotate(2deg);box-shadow:8px 8px 0 var(--rose)}
+.song.v .disc{width:62%;align-self:center}
+.song.v .tape{right:auto;left:50%;margin-left:-40px;width:80px}
+.song.v .sbody b{font-size:26px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bow" viewBox="0 0 160 120"><g fill="#F6C3CF" stroke="#E79AAE" stroke-width="3" stroke-linejoin="round"><path d="M80 52 C55 20 18 18 20 48 C22 74 58 70 80 58Z"/><path d="M80 52 C105 20 142 18 140 48 C138 74 102 70 80 58Z"/><path d="M76 58 L52 112 L66 104 L72 116 L82 62Z"/><path d="M84 58 L104 110 L92 103 L86 116 L78 62Z"/><circle cx="80" cy="55" r="10"/></g></symbol>
+  <symbol id="fl2" viewBox="0 0 40 40"><g fill="#D9C5F3"><circle cx="20" cy="9" r="8"/><circle cx="31" cy="17" r="8"/><circle cx="27" cy="30" r="8"/><circle cx="13" cy="30" r="8"/><circle cx="9" cy="17" r="8"/></g><circle cx="20" cy="20" r="5" fill="#FFF3C9"/></symbol>
+  <symbol id="fl" viewBox="0 0 40 40"><g fill="#EC8FA6"><circle cx="20" cy="9" r="8"/><circle cx="31" cy="17" r="8"/><circle cx="27" cy="30" r="8"/><circle cx="13" cy="30" r="8"/><circle cx="9" cy="17" r="8"/></g><circle cx="20" cy="20" r="5" fill="#FFF3C9"/></symbol>
+</svg>
+
+<!-- GATE: scratch to open -->
+<style>
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;overflow:auto;background:inherit;background-color:var(--paper);transition:transform .9s cubic-bezier(.7,0,.2,1),visibility .9s}
+.gate.gone{transform:translateY(-100%);visibility:hidden}
+.gate-top{position:absolute;z-index:4;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;color:var(--soft)}
+.gate-in{position:relative;z-index:4;padding:70px 20px 40px;display:grid;justify-items:center;gap:14px;width:100%}
+.gate h1{font-size:clamp(80px,22vw,240px);color:var(--cocoa);letter-spacing:-.01em}
+.gate .for{color:var(--soft)}
+.gate .for b{color:var(--rose);font-weight:500}
+.scard{position:relative;width:min(100%,380px);background:var(--card);border:2px solid var(--cocoa);border-radius:22px;padding:24px 20px 18px;box-shadow:8px 8px 0 var(--lilac)}
+.scard .sc{font-size:clamp(30px,8vw,38px);color:var(--cocoa)}
+.scard .hint{font-size:14px;color:var(--soft);margin-top:2px}
+.scratch{position:relative;margin:16px 0 6px;height:130px;border-radius:16px;overflow:hidden;background:#fff;display:grid;place-items:center}
+.scratch p{font-family:var(--script);font-weight:700;font-size:clamp(28px,7.4vw,34px);line-height:1.15;padding:0 10px;text-align:center}
+.scratch p span{color:var(--heart)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+.scratch canvas.done{opacity:0;pointer-events:none}
+.link{border:0;background:none;padding:8px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.gate .fl{position:absolute;top:-14px;left:-14px;width:36px}
+.gbow{position:absolute;z-index:1;width:150px;bottom:-20px;left:50%;transform:translateX(-50%) rotate(4deg);opacity:.9}
+.hide{visibility:hidden;opacity:0}
+.fx{position:absolute;z-index:3;pointer-events:none}
+.pop{animation:pop .6s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+</style>
+<div class="gate" id="gate" role="dialog" aria-label="Scratch to open">
+  <div class="rays"></div>
+  <div class="gate-top mono"><span>Private delivery</span><span>No. 0001</span></div>
+  <div class="gate-in">
+    <span class="for mono">for the eyes of <b>one person only</b></span>
+    <h1 class="anton">Sarrah</h1>
+    <div class="scard">
+      <span class="tape"></span>
+      <svg class="fl"><use href="#fl"/></svg>
+      <p class="sc">I made you something…</p>
+      <p class="hint">Scratch the card with your finger ♥</p>
+      <div class="scratch"><p>I am sorry, meri jaan <span>♥</span></p><canvas id="scr" aria-label="Scratch card"></canvas></div>
+      <button class="link" id="reveal">Reveal it for me</button>
+    </div>
+    <button class="btn hide" id="open">Open it →</button>
+  </div>
+  <svg class="gbow" viewBox="0 0 160 120" aria-hidden="true"><use href="#bow"/></svg>
+</div>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.meta{position:relative;z-index:4;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding-top:22px;color:var(--soft)}
+.meta b{color:var(--rose);font-weight:500}
+.ghost{position:absolute;z-index:1;left:50%;top:8%;transform:translateX(-50%);font-size:clamp(150px,36vw,460px);color:transparent;-webkit-text-stroke:2px rgba(224,122,147,.28);white-space:nowrap}
+.hero-body{position:relative;z-index:4;flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:40px;padding-block:40px 70px}
+.hero h2{font-size:clamp(66px,10vw,150px);color:var(--cocoa)}
+.hero h2 .sc{display:block;font-size:.82em;margin-top:.08em}
+.lede{margin-top:22px;max-width:34ch;font-size:clamp(18px,2vw,20px)}
+.lede b{color:var(--heart)}
+.pol{position:relative;background:#fff;padding:12px 12px 0;border:2px solid var(--cocoa)}
+.pol .ph{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#fff 1.4px,transparent 2px) 0 0/12px 12px,linear-gradient(150deg,var(--pink),var(--lilac) 55%,var(--peach))}
+.pol .ph{position:relative}.pol .ph img,.pol .ph video{width:100%;height:100%;object-fit:cover;display:block}.pol .snd{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.88);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600;color:var(--cocoa);pointer-events:none;white-space:nowrap}
+.pol .ph span{background:rgba(255,255,255,.88);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--soft)}
+.pol figcaption{font-family:var(--hand);font-size:24px;padding:8px 2px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pol figcaption i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--soft)}
+.hero .pol{justify-self:center;width:min(76vw,370px);transform:rotate(4deg);box-shadow:12px 12px 0 var(--rose)}
+.hbow{position:absolute;z-index:4;top:-34px;left:-40px;width:110px;transform:rotate(-16deg)}
+.down{position:absolute;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);color:var(--soft);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+@media(max-width:760px){.hero-body{grid-template-columns:minmax(0,1fr);gap:46px;padding-block:30px 80px}.ghost{top:4%}}
+</style>
+<header class="hero" id="hero">
+  <div class="rays"></div>
+  <div class="ghost anton" aria-hidden="true">Sorry</div>
+  <svg class="fx" style="top:7%;right:5%;width:34px" aria-hidden="true"><use href="#fl"/></svg>
+  <svg class="fx" style="top:46%;left:4%;width:24px;opacity:.8" aria-hidden="true"><use href="#fl2"/></svg>
+  <div class="wrap meta mono"><span>Issue 01 · <b id="today"></b></span><span>From me → to you</span></div>
+  <div class="wrap hero-body">
+    <div>
+      <h2 class="anton">I'm sorry,<span class="sc">Sarrah.</span></h2>
+      <p class="lede">For every time I hurt you. For every time I made you cry. <b>No excuses this time</b> — just me, owning it, and telling you how much you mean to me.</p>
+      <div id="openSong" class="slot"></div>
+    </div>
+    <figure class="pol" id="heroPhoto"></figure>
+  </div>
+  <div class="down mono" aria-hidden="true">scroll ↓</div>
+</header>
+
+<!-- TICKER -->
+<style>
+.ticker{background:var(--rose);color:var(--card);border-block:2px solid var(--cocoa);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:12px 0;font-family:var(--anton);font-size:clamp(26px,4vw,40px);text-transform:uppercase;animation:roll 24s linear infinite}
+.ticker span{margin:0 22px;color:var(--heart)}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<!-- LETTER -->
+<style>
+.letter{background:var(--blush);padding:90px 0 100px}
+.letter .wrap{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:48px}
+.big{font-size:clamp(56px,7vw,96px);color:var(--cocoa)}
+.big .sc{display:block;font-size:.8em}
+aside .mono{display:block;margin-top:18px;color:var(--soft)}
+.page{position:relative;max-width:640px;background:#FFFDF8 repeating-linear-gradient(transparent 0 35px,#F3D9DE 35px 36px);background-position:0 26px;border:2px solid var(--cocoa);border-radius:6px;box-shadow:10px 10px 0 var(--lilac);padding:clamp(28px,5vw,52px);font-family:var(--hand);font-size:clamp(23px,2.4vw,26px);line-height:36px;color:#3E2427}
+.page p+p{margin-top:36px}
+.page .to,.page .from{font-weight:700}
+.page .from{text-align:right}
+@media(max-width:760px){.letter .wrap{grid-template-columns:1fr;gap:30px}.letter{padding:70px 0 80px}}
+</style>
+<section class="letter" style="position:relative">
+  <svg class="fx" style="top:30px;right:5%;width:30px" aria-hidden="true"><use href="#fl"/></svg>
+  <svg class="fx" style="bottom:40px;left:4%;width:38px" aria-hidden="true"><use href="#fl2"/></svg>
+  <div class="wrap">
+    <aside class="rv">
+      <h3 class="anton big">The<span class="sc">letter</span></h3>
+      <span class="mono">Read it slowly. I meant every line.</span>
+    </aside>
+    <article class="page rv">
+      <span class="tape l"></span>
+      <p class="to">My Sarrah,</p>
+      <p>I'm sorry. For every time I hurt you, and for every time I made you cry.</p>
+      <p>For the words I said when I was angry, and the things I should have said but didn't.</p>
+      <p>You deserved to feel safe and loved every single day, and I didn't always give you that.</p>
+      <p>I'm not asking you to forget. I just want you to know I see it, I own it, and I'm trying to be better for you.</p>
+      <p>You're my favourite person, and I never want to be the reason your smile goes away again.</p>
+      <p class="from">Love, always ♥</p>
+    </article>
+  </div>
+</section>
+
+<!-- RECEIPT -->
+<style>
+.till{background:var(--paper);padding:90px 0;position:relative;overflow:hidden}
+.till .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:56px;align-items:center}
+.till p.note{margin-top:18px;max-width:36ch}
+.receipt{position:relative;background:#fff;font-family:var(--mono);font-size:14px;padding:30px 24px 26px;transform:rotate(-2deg);border:2px solid var(--cocoa);box-shadow:10px 10px 0 var(--pink)}
+.receipt h4{margin:0;font-family:var(--script);font-size:36px;text-align:center;line-height:1.1}
+.receipt .c{text-align:center;color:var(--soft);font-size:12px;margin-top:4px}
+.receipt hr{border:0;border-top:2px dashed #E8C9CF;margin:14px 0}
+.row{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
+.row span:last-child{text-align:right;white-space:nowrap}
+.row.tot{font-family:var(--anton);font-size:20px;text-transform:uppercase;letter-spacing:.03em}
+.row.tot span:last-child{color:var(--rose);white-space:normal}
+.stampy{display:block;margin:16px auto 0;width:max-content;border:2px solid var(--rose);color:var(--rose);border-radius:8px;padding:4px 12px;transform:rotate(-6deg)}
+.bars{height:40px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--cocoa) 0 2px,transparent 2px 4px,var(--cocoa) 4px 7px,transparent 7px 9px,var(--cocoa) 9px 10px,transparent 10px 13px)}
+.tbow{position:absolute;right:-30px;top:30px;width:130px;transform:rotate(18deg);opacity:.8}
+@media(max-width:760px){.till .wrap{grid-template-columns:1fr;gap:44px}.till{padding:70px 0 90px}.receipt{margin:0 8px}.tbow{width:90px;right:-20px;top:16px}}
+</style>
+<section class="till">
+  <svg class="tbow" viewBox="0 0 160 120" aria-hidden="true"><use href="#bow"/></svg>
+  <div class="wrap">
+    <div class="rv">
+      <h3 class="anton big">What I<span class="sc">owe you</span></h3>
+      <p class="note">Every time I got it wrong, I added to this bill. I'm not asking you to wipe it. I'm asking for the chance to pay it back.</p>
+    </div>
+    <div class="receipt rv" role="img" aria-label="An apology receipt listing what I'm sorry for">
+      <span class="tape"></span>
+      <h4>Sorry Receipt</h4>
+      <div class="c">order #0001 · table: just us<br><span id="stamp"></span></div>
+      <hr>
+      <div id="items"></div>
+      <hr>
+      <div class="row tot"><span>Total</span><span>Everything + RM55</span></div>
+      <div class="row"><span>Paid with</span><span>love, daily</span></div>
+      <div class="row"><span>The RM55</span><span>on salary day, promise</span></div>
+      <span class="stampy">still paying ♥</span>
+      <div class="bars"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<style>
+.wall{background:var(--lilac);padding:90px 0;border-block:2px solid var(--cocoa)}
+.wall-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.wall .big .sc{color:var(--card);display:inline;font-size:.9em}
+.wall-top .mono{color:var(--cocoa);margin-top:12px;display:block}
+.ctrls{display:flex;gap:14px}
+.ctrls button{width:56px;height:56px;padding:0}
+.strip{margin-top:40px;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 6px 34px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .pol{flex:0 0 min(74vw,310px);scroll-snap-align:center;box-shadow:8px 8px 0 var(--rose)}
+.strip .pol:nth-child(even){transform:rotate(-3deg);box-shadow:8px 8px 0 var(--peach)}
+.strip .pol:nth-child(odd){transform:rotate(2.5deg)}
+.strip .tape{right:auto;left:50%;margin-left:-40px;width:80px}
+@media(max-width:760px){.wall{padding:70px 0}}
+</style>
+<section class="wall">
+  <div class="wrap">
+    <div class="wall-top rv">
+      <div>
+        <h3 class="anton big">Us, <span class="sc">so far</span></h3>
+        <span class="mono">The moments I'd never trade. Swipe →</span>
+      </div>
+      <div class="ctrls">
+        <button class="btn lt" id="prev" aria-label="Previous photo">←</button>
+        <button class="btn" id="next" aria-label="Next photo">→</button>
+      </div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Our photos"></div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<style>
+.why{background:var(--blush);padding:90px 0}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.why p.note{margin-top:18px;max-width:34ch}
+.card{position:relative;width:100%;min-height:300px;background:var(--card);border:2px solid var(--cocoa);border-radius:22px;box-shadow:10px 10px 0 var(--rose);padding:30px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:20px;transition:transform .15s}
+.card:active{transform:translate(3px,3px)}
+.card .mono{color:var(--rose)}
+.card q{font-family:var(--anton);font-size:clamp(34px,4.4vw,50px);line-height:1.04;text-transform:uppercase;quotes:none}
+.card .tap{display:flex;justify-content:space-between;color:var(--soft)}
+.card.flip q{animation:pop .45s ease}
+.card .fl{position:absolute;top:-14px;right:-14px;width:38px}
+@media(max-width:760px){.why .wrap{grid-template-columns:1fr;gap:34px}.why{padding:70px 0}}
+</style>
+<section class="why" style="position:relative">
+  <svg class="fx" style="top:26px;left:6%;width:28px" aria-hidden="true"><use href="#fl2"/></svg>
+  <div class="wrap">
+    <div class="rv">
+      <h3 class="anton big">Why I'll<span class="sc">keep trying</span></h3>
+      <p class="note">Because it's you. Tap the card — there's more than one reason.</p>
+    </div>
+    <button class="card rv" id="card" aria-live="polite">
+      <svg class="fl" aria-hidden="true"><use href="#fl"/></svg>
+      <span class="mono" id="count">Reason 01</span>
+      <q id="reason"></q>
+      <span class="tap mono"><span>Tap for another</span><span>♥</span></span>
+    </button>
+  </div>
+</section>
+
+<!-- QUESTION -->
+<style>
+.ask{position:relative;min-height:90vh;min-height:90svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:80px 0 120px}
+.ask-grid{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.ask .pol .ph{aspect-ratio:3/4}
+.ask .pol{justify-self:center;width:min(64vw,300px);transform:rotate(-4deg);box-shadow:10px 10px 0 var(--lilac)}
+.ask-in{display:grid;justify-items:center;gap:20px}
+@media(max-width:760px){.ask-grid{grid-template-columns:minmax(0,1fr);gap:44px}}
+.ask h3{font-size:clamp(64px,11vw,160px)}
+.ask h3 .sc{display:block;font-size:.8em}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:8px}
+.answer{min-height:3em;max-width:24ch;font-family:var(--hand);font-size:clamp(26px,3vw,32px);line-height:1.2;color:var(--heart)}
+.abow{position:absolute;z-index:3;bottom:-22px;left:50%;width:170px;transform:translateX(-50%) rotate(-3deg)}
+.heart{position:fixed;z-index:120;pointer-events:none;animation:fly 2.6s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.3) rotate(var(--r));opacity:0}}
+</style>
+<section class="ask" id="ask">
+  <svg class="fx" style="top:8%;right:8%;width:36px" aria-hidden="true"><use href="#fl"/></svg>
+  <svg class="fx" style="top:20%;left:7%;width:26px" aria-hidden="true"><use href="#fl2"/></svg>
+  <div class="rays"></div>
+  <div class="ask-grid wrap">
+  <figure class="pol rv" id="askPhoto"></figure>
+  <div class="ask-in">
+    <span class="mono" style="color:var(--soft)">One last thing</span>
+    <h3 class="anton rv">Will you<span class="sc">forgive me?</span></h3>
+    <p class="rv">Whatever you choose, I'll respect it.</p>
+    <div class="choices rv">
+      <button class="btn" id="yes">Yes ♥</button>
+      <button class="btn lt" id="wait">I need some time</button>
+    </div>
+    <p class="answer" id="answer" aria-live="polite"></p>
+    <div id="closeSong" class="slot"></div>
+  </div>
+  </div>
+  <svg class="abow" viewBox="0 0 160 120" aria-hidden="true"><use href="#bow"/></svg>
+</section>
+
+<!-- NOW PLAYING PILL -->
+<style>
+.pill{position:fixed;z-index:90;left:50%;bottom:14px;transform:translate(-50%,140%);display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);background:var(--card);border:2px solid var(--cocoa);border-radius:999px;padding:6px 6px 6px 14px;box-shadow:4px 4px 0 var(--rose);transition:transform .4s ease}
+.pill.on{transform:translate(-50%,0)}
+.pill .eq{display:flex;gap:2px;align-items:end;height:14px}
+.pill .eq i{width:3px;background:var(--rose);border-radius:2px;animation:eq .9s ease-in-out infinite}
+.pill .eq i:nth-child(2){animation-delay:.2s}.pill .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.pill span{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill button{flex:none;border:0;border-radius:999px;background:var(--rose);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;min-height:36px}
+</style>
+<div class="pill" id="pill" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>♪ <span id="pillName"></span></span><button id="mute">mute</button></div>
+
+<!-- FOOTER -->
+<style>
+footer{background:var(--cocoa);color:var(--blush);padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer b{color:var(--pink);font-weight:500}
+</style>
+<footer><div class="wrap mono"><span>Made by me, for <b>you only</b>.</span><span>Rev. 01 · Mujhe tumse pyar hai ♥</span></div></footer>
+
+<script>
+{
+  /* ---------- EDIT HERE ---------- */
+  // Photos: put the image file next to this page and write its name in src, e.g. 'us-1.jpg'
+  const heroPhoto = {src:'shoulder.jpg', cap:'my favourite person', note:'always', pos:'45% 50%'};
+  const photos = [
+    {src:'face.jpg', cap:'this face', note:'01', pos:'50% 40%'},
+    {src:'laugh.jpg', cap:'that laugh', note:'02', pos:'55% 40%'},
+    {song:'thoseeyes'},
+    {src:'mirror.jpg', cap:'matching blues', note:'03'},
+    {src:'box.jpg', cap:'special delivery', note:'04', pos:'50% 30%'},
+    {song:'himandi'},
+    {video:'hands.mp4', poster:'hands.jpg', cap:'hand in hand', note:'05'},
+    {song:'itsyou'},
+    {src:'path.jpg', cap:'same path', note:'06'},
+    {song:'dandelions'},
+    {src:'view.jpg', cap:'my favourite view', note:'07', pos:'50% 60%'},
+    {song:'saiyaara'},
+    {src:'mccafe.jpg', cap:'thank you, always', note:'08', pos:'60% 50%'},
+    {src:'car.jpg', cap:'sleepyhead', note:'09', pos:'55% 50%'},
+    {song:'jhol'},
+    {src:'monkey.jpg', cap:"me when you're upset", note:'10', pos:'50% 35%'}
+  ];
+  // Songs: id = the Spotify track id (from the share link open.spotify.com/track/ID)
+  // Autoplay: put the song as an MP3 in the songs folder (songs/jhol.mp3 etc). 'at' = second to start from, e.g. at:45 starts at the chorus.
+  const songs = {
+    tujh:       {t:'Tujh Mein Rab Dikhta Hai', a:'Salim–Sulaiman, Roop Kumar Rathod', id:'5PsFJSBA8q142DtKT0eJ8Z', file:'tujh.m4a', at:0, note:'press play first ♥'},
+    jhol:       {t:'Jhol', a:'Maanu, Annural Khalid', id:'4XTgFBxBHN6var1BzAgE1m', file:'jhol.m4a', at:42, note:'for when words aren\'t enough'},
+    saiyaara:   {t:'Saiyaara', a:'Tanishk Bagchi, Faheem Abdullah, Arslan Nizami', id:'1D35BJlymlh6OLD75WupSF', file:'saiyaara.m4a', at:90, note:'my saiyaara'},
+    itsyou:     {t:"It's You", a:'Ali Gatie', id:'5DqdesEfbRyOlSS3Tf6c29', file:'itsyou.m4a', at:71, note:'it was always you'},
+    dandelions: {t:'Dandelions (slowed + reverb)', a:'Ruth B.', id:'6cii6vbf1gITzGEpDrc5BP', file:'dandelions.m4a', at:51, note:'every wish, you'},
+    himandi:    {t:'Him & I', a:'G-Eazy, Halsey', id:'5k38wzpLb15YgncyWdTZE4', file:'himandi.m4a', at:47, note:'you and me, always'},
+    thoseeyes:  {t:'Those Eyes', a:'New West', id:'50x1Ic8CaXkYNvjmxe3WXy', file:'thoseeyes.m4a', at:52, note:'I\'d know those eyes anywhere'},
+    ordinary:   {t:'Ordinary', a:'Alex Warren', id:'6qqrTXSdwiJaq8SO0X2lSe', file:'ordinary.m4a', at:39, note:'one last song, for us ♥'}
+  };
+  const openSong = 'tujh', closeSong = 'ordinary';
+  const askPhoto = {src:'flowers.jpg', cap:'flowers for you', note:'always', pos:'40% 82%'};
+  const items = [
+    ['words said in anger', 'too many'],
+    ["times I didn't listen", 'too many'],
+    ['tears because of me', 'every one'],
+    ['times my pride won', 'too many'],
+    ['times you felt alone', 'too many'],
+    ['the actual money I owe you', 'RM55.00']
+  ];
+  const reasons = [
+    'You still choose me, even on hard days.',
+    'Your laugh fixes my worst moods.',
+    'You make ordinary days feel special.',
+    'You care about people so deeply.',
+    "You're honest with me, even when it's hard.",
+    'You make me want to be better.',
+    'Talking to you is the best part of my day.',
+    "You're beautiful and you don't even try.",
+    "You're stronger than you know.",
+    'You forgive more than I deserve.',
+    'You feel like home.',
+    "Simply… you're you."
+  ];
+  /* ---------- END EDIT ---------- */
+
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dd = n => String(n).padStart(2,'0');
+  const now = new Date();
+  $('#today').textContent = `${dd(now.getDate())}.${dd(now.getMonth()+1)}.${String(now.getFullYear()).slice(2)}`;
+  $('#stamp').textContent = `${dd(now.getDate())}/${dd(now.getMonth()+1)}/${now.getFullYear()}`;
+
+  // hearts
+  const cols = ['#E07A93','#F2A6B8','#CDB4F0','#7A1F3D','#F7C6A3'];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function burst(x, y, n) {
+    if (calm) return;
+    for (let i = 0; i < n; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart'; h.textContent = '♥';
+      const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 230;
+      h.style.cssText = `left:${x}px;top:${y}px;color:${cols[i % 5]};font-size:${14 + Math.random()*24}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d - 110}px;--r:${Math.random()*80-40}deg`;
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 2700);
+    }
+  }
+  const burstAt = (el, n = 36) => { const b = el.getBoundingClientRect(); burst(b.left + b.width/2, b.top + b.height/2, n); };
+
+  // content
+  const media = p => p.video
+    ? `<video src="${esc(p.video)}" poster="${esc(p.poster || '')}" autoplay muted loop playsinline preload="metadata"></video><b class="snd">tap for sound</b>`
+    : p.src ? `<img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy" style="object-position:${esc(p.pos || '50% 50%')}">` : '<span>your photo here</span>';
+  const pol = p => `<span class="tape"></span><div class="ph">${media(p)}</div><figcaption>${esc(p.cap)}<i>${esc(p.note)}</i></figcaption>`;
+  $('#heroPhoto').innerHTML = pol(heroPhoto) + '<svg class="hbow" viewBox="0 0 160 120" aria-hidden="true"><use href="#bow"/></svg>';
+  $('#askPhoto').innerHTML = pol(askPhoto);
+  const song = (k, v) => { const x = songs[k]; return `<div class="song${v ? ' v' : ''}" data-id="${esc(x.id)}" data-song="${esc(k)}">
+    ${v ? '<span class="tape"></span>' : ''}<span class="disc" aria-hidden="true"><i></i></span>
+    <div class="sbody"><span class="np">now playing ♥</span><b>${esc(x.t)}</b><span class="art">${esc(x.a)}</span><span class="snote">${esc(x.note)}</span>
+    <span class="bar" aria-hidden="true"><i></i></span>
+    <a class="play" href="https://open.spotify.com/track/${esc(x.id)}" target="_blank" rel="noopener" aria-label="Play ${esc(x.t)}">▶ <span>Play</span></a></div></div>`; };
+  $('#openSong').innerHTML = song(openSong);
+  $('#closeSong').innerHTML = song(closeSong);
+  const tag = photos.map((p, i) => p.song || (photos.slice(i).find(q => q.song) || [...photos.slice(0, i)].reverse().find(q => q.song) || {}).song);
+  $('#strip').innerHTML = photos.map((p, i) => p.song ? song(p.song, true) : `<figure class="pol" data-song="${esc(tag[i])}">${pol(p)}</figure>`).join('');
+  // play inside the page when hosted (GitHub Pages); in previews the link opens Spotify
+  const EMBED = /^https?:/.test(location.protocol) && !/claude/.test(location.hostname);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.song .play');
+    if (!a) return;
+    const k = a.closest('.song').dataset.song;
+    if (ok[k] === true) { e.preventDefault(); muted = false; want(k, true); return; }
+    if (!EMBED) return;
+    e.preventDefault();
+    const card = a.closest('.song'), body = card.querySelector('.sbody');
+    card.classList.add('on');
+    body.innerHTML = `<iframe src="https://open.spotify.com/embed/track/${card.dataset.id}?utm_source=generator" width="100%" height="${card.classList.contains('v') ? 152 : 80}" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>`;
+  });
+  const once = ["I'm sorry", 'I hear you', "I'm trying", 'I love you'].map(w => `${w}<span>♥</span>`).join('');
+  $('#tick').innerHTML = once.repeat(4);
+  $('#items').innerHTML = items.map(([a,b]) => `<div class="row"><span>${esc(a)}</span><span>${/^RM/.test(b) ? '' : 'x '}${esc(b)}</span></div>`).join('');
+
+  // scratch card gate
+  const cv = $('#scr'), ctx = cv.getContext('2d');
+  let done = false, drawing = false, moves = 0;
+  (function paint() {
+    const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, '#F4A9C0'); g.addColorStop(.5, '#D7BDF3'); g.addColorStop(1, '#F7C6A3');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 18;
+    for (let x = -r.height; x < r.width; x += 60) { ctx.beginPath(); ctx.moveTo(x, r.height); ctx.lineTo(x + r.height, 0); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    for (let i = 0; i < 40; i++) { ctx.beginPath(); ctx.arc(Math.random()*r.width, Math.random()*r.height, 1.5 + Math.random()*2.5, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#fff'; ctx.font = '700 15px Quicksand, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('scratch here ♥', r.width/2, r.height/2 + 5);
+  })();
+  function finish() {
+    if (done) return;
+    done = true; cv.classList.add('done');
+    burstAt($('.scratch'));
+    $('#reveal').classList.add('hide');
+    $('#open').classList.remove('hide'); $('#open').classList.add('pop');
+  }
+  function cleared() {
+    const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    let c = 0, t = 0;
+    for (let i = 3; i < d.length; i += 160) { t++; if (d[i] === 0) c++; }
+    return c / t;
+  }
+  function scratch(e) {
+    if (!drawing || done) return;
+    const r = cv.getBoundingClientRect();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath(); ctx.arc(e.clientX - r.left, e.clientY - r.top, 22, 0, 7); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    if (++moves % 12 === 0 && cleared() > .5) finish();
+  }
+  cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+  cv.addEventListener('pointermove', scratch);
+  cv.addEventListener('pointerup', () => drawing = false);
+  cv.addEventListener('pointercancel', () => drawing = false);
+  $('#reveal').addEventListener('click', finish);
+  $('#open').addEventListener('click', () => {
+    want(openSong, true);
+    $('#gate').classList.add('gone');
+    document.body.classList.remove('locked');
+  });
+
+  // music: plays the song that belongs to whatever she is looking at
+  const audio = new Audio(); audio.loop = true; audio.preload = 'auto';
+  const ok = {}; let cur = null, muted = false, held = false, fader;
+  const pill = $('#pill');
+  function fade(to, done) {
+    clearInterval(fader);
+    fader = setInterval(() => {
+      const v = audio.volume + (to > audio.volume ? .1 : -.1);
+      if ((to > audio.volume && v >= to) || (to <= audio.volume && v <= to)) { audio.volume = to; clearInterval(fader); done && done(); }
+      else audio.volume = Math.min(1, Math.max(0, v));
+    }, 40);
+  }
+  function showPill(k) {
+    if (!k) { pill.classList.remove('on'); return; }
+    $('#pillName').textContent = songs[k].t;
+    $('#mute').textContent = muted ? 'sound on' : 'mute';
+    pill.classList.add('on');
+  }
+  function start(k) {
+    const x = songs[k];
+    audio.src = x.file;
+    if (x.at) audio.addEventListener('loadedmetadata', () => { audio.currentTime = x.at; }, {once:true});
+    audio.volume = audio.paused ? 1 : audio.volume;
+    const pr = audio.play();
+    if (pr) pr.then(() => { audio.volume = 0; fade(1); showPill(k); }).catch(() => {});
+  }
+  function want(k, now) {
+    const x = songs[k];
+    if (!x || !x.file || ok[k] === false || muted || held) return;
+    if (k === cur && !audio.paused) return;
+    cur = k;
+    if (now || audio.paused) start(k); else fade(0, () => start(k));
+  }
+  Object.keys(songs).forEach(k => {
+    if (!songs[k].file) return;
+    const t = new Audio(); t.preload = 'metadata';
+    t.onloadedmetadata = () => { ok[k] = true; t.removeAttribute('src'); };
+    t.onerror = () => { ok[k] = false; };
+    t.src = songs[k].file;
+  });
+  audio.addEventListener('error', () => { if (cur) ok[cur] = false; cur = null; showPill(null); });
+  $('#mute').addEventListener('click', () => {
+    muted = !muted;
+    if (muted) { fade(0, () => audio.pause()); }
+    else { audio.play().then(() => fade(1)).catch(() => {}); }
+    showPill(cur);
+  });
+  const seen = new Map();
+  const watcher = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting || !e.rootBounds) { seen.delete(e.target); return; }
+      const i = e.intersectionRect, t = e.boundingClientRect, r = e.rootBounds;
+      seen.set(e.target, (i.width * i.height) / (Math.min(t.width, r.width) * Math.min(t.height, r.height)));
+    });
+    let best = null, r = .55;
+    seen.forEach((v, el) => { if (v >= r) { r = v; best = el; } });
+    if (best && document.body.classList.contains('locked') === false) want(best.dataset.song || (best.id === 'hero' ? openSong : closeSong));
+  }, {threshold:[0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1]});
+  [$('#hero'), $('#ask'), ...document.querySelectorAll('#strip > [data-song]')].forEach(el => watcher.observe(el));
+
+  // reveal on scroll
+  const revealer = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+  }), {threshold:.15});
+  document.querySelectorAll('.rv').forEach(el => revealer.observe(el));
+
+  // photos
+  const strip = $('#strip');
+  strip.querySelectorAll('video').forEach(v => v.parentElement.addEventListener('click', () => {
+    v.muted = !v.muted; v.play().catch(() => {});
+    if (!v.muted) { held = true; audio.pause(); } else { held = false; if (cur && !muted) audio.play().catch(() => {}); }
+    v.nextElementSibling.textContent = v.muted ? 'tap for sound' : 'tap to mute';
+  }));
+  const step = d => strip.scrollBy({left: d * (strip.firstElementChild.offsetWidth + 26), behavior:'smooth'});
+  $('#prev').addEventListener('click', () => step(-1));
+  $('#next').addEventListener('click', () => step(1));
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+
+  // reasons
+  let r = 0;
+  const card = $('#card');
+  const show = () => {
+    $('#reason').textContent = reasons[r];
+    $('#count').textContent = `Reason ${dd(r+1)} of ${reasons.length}`;
+    card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip');
+  };
+  show();
+  card.addEventListener('click', () => { r = (r + 1) % reasons.length; show(); burstAt(card, 14); });
+
+  // question
+  $('#yes').addEventListener('click', e => {
+    $('#answer').textContent = "Thank you. I won't waste it. Mujhe tumse pyar hai, Sarrah ♥";
+    burstAt(e.currentTarget, 60);
+    setTimeout(() => burst(innerWidth * .25, innerHeight * .4, 30), 300);
+    setTimeout(() => burst(innerWidth * .75, innerHeight * .4, 30), 600);
+  });
+  $('#wait').addEventListener('click', () => {
+    $('#answer').textContent = "That's okay. Take all the time you need. I'll be right here.";
+  });
+}
+</script>
+</body>
+</html>
